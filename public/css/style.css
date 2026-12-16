@@ -1279,23 +1279,24 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
 .js .section-heading.reveal.visible h2 { transition-delay: 0.1s; }
 .js .section-heading.reveal.visible > p { transition-delay: 0.2s; }
 .capability-strip { overflow: hidden; border-bottom: 1px solid var(--line); }
-.capability-marquee { overflow: hidden; padding-block: 18px; }
-.capability-track { display: flex; width: max-content; animation: capability-scroll 30s linear infinite; }
-.capability-group { display: flex; align-items: center; gap: 36px; padding-right: 36px; }
-.capability-group > span:not(.capability-dot) {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.capability-marquee { overflow: hidden; padding-block: 24px; }
+.capability-track { display: flex; width: max-content; animation: capability-scroll 55s linear infinite; }
+.capability-group { display: flex; align-items: center; gap: 52px; padding-right: 52px; }
+.tech-logo {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--ink-soft);
 }
+.tech-logo svg { width: 100%; height: 100%; }
 .capability-dot { width: 4px; height: 4px; flex: none; border-radius: 50%; background: var(--accent); }
 .capability-marquee:hover .capability-track { animation-play-state: paused; }
 @keyframes capability-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 768px) {
   .hero-section::after { opacity: 0.28; background-size: 32px 32px; }
-  .capability-group { gap: 24px; padding-right: 24px; }
+  .capability-group { gap: 36px; padding-right: 36px; }
+  .tech-logo { width: 26px; height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-orbit, .capability-track { animation: none !important; }
@@ -1304,7 +1305,7 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
   .js .section-heading.reveal h2,
   .js .section-heading.reveal > p { opacity: 1; transform: none; }
   .capability-track { width: 100%; flex-wrap: wrap; }
-  .capability-group { flex-wrap: wrap; justify-content: center; padding: 10px 18px; }
+  .capability-group { flex-wrap: wrap; justify-content: center; padding: 10px 18px; gap: 28px; }
   .capability-group[aria-hidden='true'] { display: none; }
   .portrait-shell { transform: none !important; }
 }
