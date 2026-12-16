@@ -81,7 +81,7 @@ function initTheme() {
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
     toggle.setAttribute('aria-pressed', String(isDark));
     toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
-    if (themeColor) themeColor.content = isDark ? '#111410' : '#f3f4ef';
+    if (themeColor) themeColor.content = isDark ? '#0d1220' : '#f2f5f9';
   }
 
   applyTheme(document.documentElement.dataset.theme || 'light');
@@ -203,7 +203,7 @@ async function loadStats() {
 
     const stats = [
       { value: yearsExperience, label: 'Years experience' },
-      { value: projects.length, label: 'Projects built' },
+      { value: projects.length + ADDITIONAL_PROJECTS.length, label: 'Projects built' },
       { value: certifications.length, label: 'Certifications' },
     ];
 
@@ -416,10 +416,22 @@ const PROJECT_COVER_IMAGES = {
   'Portfolio Website': '/images/portfolio-home.jpg',
 };
 
+const ADDITIONAL_PROJECTS = [
+  {
+    title: 'Doorify',
+    description: 'A rental management platform for Philippine landlords and tenants, bringing rent receipts, utility tracking, maintenance requests, and verified tenant passports into one dashboard.',
+    techStack: ['React', 'Vite', 'Vercel'],
+    images: ['/images/doorify-home.jpg'],
+    liveUrl: 'https://doorify-ecru.vercel.app/',
+    repoUrl: '',
+  },
+];
+
 let allProjects = [];
 
 async function loadProjects() {
-  allProjects = await fetchJSON('/projects');
+  const apiProjects = await fetchJSON('/projects');
+  allProjects = [...ADDITIONAL_PROJECTS, ...apiProjects];
   const filters = document.getElementById('project-filters');
   const technologies = [...new Set(allProjects.flatMap((project) => project.techStack || []))].sort((a, b) => a.localeCompare(b));
   filters.innerHTML = `<button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All work</button>${technologies.map((technology) => `<button class="filter-btn" type="button" data-filter="${escapeHTML(technology)}" aria-pressed="false">${escapeHTML(technology)}</button>`).join('')}`;
