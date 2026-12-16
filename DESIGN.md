@@ -43,10 +43,15 @@ Help recruiters and prospective clients understand Bryce's value, inspect credib
 
 ## Motion
 
-- One expressive entrance per major region using `IntersectionObserver`.
-- Transform/opacity only; custom `cubic-bezier(0.16, 1, 0.3, 1)` easing.
+- One expressive entrance per major region using `IntersectionObserver`; project cards add a small per-card stagger.
+- Hero headline lines use masked vertical entrances; supporting hero regions use staged fade-up reveals.
+- Ambient hero texture combines a radial accent wash, masked dot field, and slow orbital drift.
+- Section headings reveal their index, title, and supporting copy in sequence.
+- A transform-only capability marquee provides continuous ambient motion and pauses on hover.
+- Primary buttons include a transform-only sheen; the portrait uses subtle fine-pointer tilt.
+- Transform/opacity are preferred; custom `cubic-bezier(0.16, 1, 0.3, 1)` easing.
 - CSS scroll-timeline progress where supported; no continuous JavaScript scroll handlers.
-- All non-essential motion is removed under `prefers-reduced-motion: reduce`.
+- All non-essential motion is removed under `prefers-reduced-motion: reduce`, including the marquee and pointer tilt.
 
 ## Accessibility and responsive requirements
 

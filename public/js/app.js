@@ -1,6 +1,7 @@
 const API = '';
 const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileNavQuery = window.matchMedia('(max-width: 768px)');
+const finePointerQuery = window.matchMedia('(pointer: fine)');
 let revealObserver;
 let lastDialogTrigger = null;
 
@@ -141,7 +142,7 @@ async function loadProfile() {
   }
 
   if (profile.availableForWork) {
-    document.getElementById('availability-badge').style.display = 'inline-flex';
+    document.getElementById('availability-badge').classList.add('available');
   }
 
   const emailCandidate = String(profile.email || '').trim();
@@ -488,7 +489,7 @@ function renderProjects(projects) {
       : '<span class="project-link-btn project-link-na">Code available on request</span>';
     const layoutClass = index % 4 === 0 || index % 4 === 3 ? 'project-card--wide' : 'project-card--narrow';
 
-    return `<article class="project-card ${layoutClass} reveal">
+    return `<article class="project-card ${layoutClass} reveal" data-reveal-order="${index % 3}">
       <div class="project-card-inner">
         ${visual}
         <div class="project-card-info">
@@ -530,6 +531,11 @@ function initReveal() {
     revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        const revealOrder = Number(entry.target.dataset.revealOrder || 0);
+        if (revealOrder > 0) {
+          entry.target.style.transitionDelay = `${revealOrder * 90}ms`;
+          setTimeout(() => { entry.target.style.transitionDelay = ''; }, 1200 + (revealOrder * 90));
+        }
         entry.target.classList.add('visible');
         revealObserver.unobserve(entry.target);
       });
@@ -765,11 +771,39 @@ function initContactForm() {
   });
 }
 
+// ===== PORTRAIT TILT =====
+function initPortraitTilt() {
+  const visual = document.querySelector('.hero-visual');
+  const shell = document.querySelector('.portrait-shell');
+  if (!visual || !shell) return;
+  let frame = 0;
+
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    shell.style.transform = '';
+  };
+
+  visual.addEventListener('pointermove', (event) => {
+    if (reduceMotionQuery.matches || !finePointerQuery.matches) return;
+    const rect = visual.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) - 0.5;
+    const y = ((event.clientY - rect.top) / rect.height) - 0.5;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      shell.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    });
+  });
+  visual.addEventListener('pointerleave', reset);
+  reduceMotionQuery.addEventListener('change', reset);
+}
+
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('current-year').textContent = new Date().getFullYear();
   initTheme();
   initNavigation();
+  initPortraitTilt();
   initContactForm();
   initLightbox();
   initGlobalKeyboard();
