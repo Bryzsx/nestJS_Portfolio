@@ -774,14 +774,11 @@ ul { list-style: none; }
 .client-work { margin-top: 100px; padding-top: 38px; border-top: 1px solid var(--line); }
 .client-work > h3 { margin-bottom: 24px; color: var(--faint); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400; }
 .client-work-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-.client-work-links > a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-}
+.client-work-links > a { display: block; }
+.client-work-media { display: block; overflow: hidden; padding: 6px; border: 1px solid var(--line); border-radius: 26px; background: var(--surface-3); }
+.client-work-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 19px; object-fit: cover; transition: transform 0.9s var(--ease-out); }
+.client-work-links a:hover .client-work-media img { transform: scale(1.025); }
+.client-work-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 2px 0; }
 .client-work-links strong { display: block; font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.03em; }
 .client-work-links small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.78rem; }
 .client-arrow {
@@ -1128,7 +1125,7 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
   .project-card--wide, .project-card--narrow, .project-card { grid-column: 1 / -1; }
   .project-skeleton { grid-column: 1 / -1; }
   .client-work { margin-top: 72px; }
-  .client-work-links { grid-template-columns: 1fr; gap: 0; }
+  .client-work-links { grid-template-columns: 1fr; gap: 40px; }
   .skills-grid { grid-template-columns: 1fr; min-height: 0; }
   .skill-tabs { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
   .skill-tab { width: auto; min-width: max-content; flex: 0 0 auto; }

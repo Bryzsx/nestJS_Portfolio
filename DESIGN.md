@@ -34,7 +34,7 @@ Help recruiters and prospective clients understand Bryce's value, inspect credib
 
 - **Floating navigation:** detached pill, compact desktop links, full-screen staggered mobile menu, visible keyboard focus.
 - **Hero:** two-column editorial split, concise value proposition, two actions, layered portrait frame. Collapses to one column below 900px.
-- **Project case study:** nested shell, prominent real imagery, title, concise description, technology tags, and external actions. No decorative fake dashboards or repeated code blocks.
+- **Project case study:** nested shell, prominent real imagery, title, concise description, technology tags, and external actions. Live web projects use locally hosted captures of their actual deployed interfaces; no decorative fake dashboards or repeated code blocks.
 - **Expertise explorer:** category tabs with a single visible skill panel to reduce cognitive load.
 - **Experience timeline:** editorial date/content split, achievement callouts, and expandable image lightbox.
 - **Credentials:** asymmetric certification and education composition using real credential imagery.

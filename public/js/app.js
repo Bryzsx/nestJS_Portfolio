@@ -409,6 +409,13 @@ async function loadCertifications() {
 }
 
 // ===== PROJECTS =====
+const PROJECT_COVER_IMAGES = {
+  'North Noir': '/images/north-noir-home.jpg',
+  'Kainos Tees': '/images/kainos-tees-home.jpg',
+  'NLCF Website': '/images/nlcf-home.jpg',
+  'Portfolio Website': '/images/portfolio-home.jpg',
+};
+
 let allProjects = [];
 
 async function loadProjects() {
@@ -448,7 +455,9 @@ function renderProjects(projects) {
 
   list.innerHTML = projects.map((project, index) => {
     const title = escapeHTML(project.title);
-    const images = (Array.isArray(project.images) ? project.images : []).map((src) => safeUrl(src)).filter(Boolean);
+    const apiImages = Array.isArray(project.images) ? project.images : [];
+    const sourceImages = apiImages.length ? apiImages : [PROJECT_COVER_IMAGES[project.title]].filter(Boolean);
+    const images = sourceImages.map((src) => safeUrl(src)).filter(Boolean);
     const isPortrait = /wonder|pawfect/i.test(images[0] || '');
     const visual = images.length
       ? `<div class="project-visual${isPortrait ? ' is-portrait' : ''}"><button class="project-main-image" type="button" aria-label="Enlarge ${title} preview"><img src="${images[0]}" alt="${title} interface preview" class="project-img" loading="${index < 2 ? 'eager' : 'lazy'}"></button></div>`
@@ -456,7 +465,11 @@ function renderProjects(projects) {
     const thumbnails = images.length > 1 ? `<div class="project-images">${images.slice(1, 5).map((src, imageIndex) => `<button class="project-thumb" type="button" aria-label="Enlarge ${title} image ${imageIndex + 2}"><img src="${src}" alt="${title} preview ${imageIndex + 2}" class="project-img" loading="lazy"></button>`).join('')}</div>` : '';
     const liveUrl = safeUrl(project.liveUrl, false);
     const repoUrl = safeUrl(project.repoUrl, false);
-    const liveLabel = /doi\.org/.test(project.liveUrl || '') ? 'Read publication' : 'View project';
+    const liveLabel = /doi\.org/.test(project.liveUrl || '')
+      ? 'Read publication'
+      : project.title === 'North Noir'
+        ? 'View archive'
+        : 'View project';
     const liveLink = liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link-btn"><span>${liveLabel}</span><span aria-hidden="true">↗</span></a>` : '';
     const codeLink = repoUrl
       ? `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="project-link-btn project-link-code"><span>Source code</span><span aria-hidden="true">↗</span></a>`
