@@ -487,7 +487,7 @@ ul { list-style: none; }
   align-items: center;
   gap: 9px;
   width: fit-content;
-  margin-bottom: 26px;
+  margin-bottom: 36px;
   padding: 7px 13px;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
@@ -515,7 +515,7 @@ ul { list-style: none; }
 .hero-title-accent { color: var(--muted); }
 .hero-bio {
   max-width: 560px;
-  margin-top: 28px;
+  margin-top: 34px;
   color: var(--muted);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.75;
@@ -616,7 +616,7 @@ ul { list-style: none; }
   padding-top: 34px;
   padding-bottom: 34px;
 }
-.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+.hero-stat { display: flex; flex-direction: column; gap: 7px; }
 .hero-stat-value { font-family: var(--font-display); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
 .hero-stat-label { color: var(--muted); font-size: 0.72rem; }
 .stats-intro { justify-self: end; color: var(--ink-soft); font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.03em; }
@@ -727,7 +727,7 @@ ul { list-style: none; }
 }
 .fallback-caption { align-self: flex-end; }
 .project-card-info { display: flex; flex: 1; flex-direction: column; padding: 20px 25px 27px; }
-.project-index { margin-bottom: 12px; color: var(--faint); font-family: var(--font-mono); font-size: 0.65rem; }
+.project-index { margin-bottom: 16px; color: var(--faint); font-family: var(--font-mono); font-size: 0.65rem; }
 .project-card-info h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.2; }
 .project-description { margin-top: 14px; color: var(--muted); font-size: 0.86rem; line-height: 1.75; }
 .project-tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
@@ -1235,6 +1235,7 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
   margin-bottom: -0.12em;
 }
 .hero-title-line > span { display: block; }
+.hero-title-line:last-child { margin-bottom: 0; }
 .js .hero-title.reveal { opacity: 1; transform: none; }
 .js .hero-title .hero-title-line > span {
   transform: translateY(118%);
@@ -1246,6 +1247,7 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
   transform: translateY(44px);
   transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
 }
+.js .hero-section .reveal:not(.hero-title).visible { transform: translateY(0); }
 .portrait-shell {
   transform-style: preserve-3d;
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
