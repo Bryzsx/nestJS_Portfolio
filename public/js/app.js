@@ -81,7 +81,7 @@ function initTheme() {
     document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
     toggle.setAttribute('aria-pressed', String(isDark));
     toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
-    if (themeColor) themeColor.content = isDark ? '#0d1220' : '#f2f5f9';
+    if (themeColor) themeColor.content = isDark ? '#171310' : '#f3f0ea';
   }
 
   applyTheme(document.documentElement.dataset.theme || 'light');

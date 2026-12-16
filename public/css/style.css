@@ -38,26 +38,26 @@
 /* ===== DESIGN TOKENS ===== */
 :root {
   color-scheme: light;
-  --canvas: #f2f5f9;
-  --surface: #fafbfe;
-  --surface-2: #e7ecf4;
-  --surface-3: #dce4ef;
-  --surface-glass: rgba(250, 251, 254, 0.84);
-  --ink: #121927;
-  --ink-soft: #3c475b;
-  --muted: #59667a;
-  --faint: #5d6b80;
-  --line: rgba(18, 25, 39, 0.12);
-  --line-strong: rgba(18, 25, 39, 0.22);
-  --accent: #3563d9;
-  --accent-bright: #9db9ff;
-  --accent-strong: #2750b5;
-  --accent-soft: rgba(53, 99, 217, 0.16);
-  --on-accent: #f7f9ff;
-  --success: #397a45;
-  --error: #b42318;
-  --shadow-soft: 0 24px 70px rgba(31, 51, 82, 0.1);
-  --shadow-float: 0 12px 40px rgba(31, 51, 82, 0.08);
+  --canvas: #f3f0ea;
+  --surface: #faf8f4;
+  --surface-2: #e9e3da;
+  --surface-3: #e5e0d6;
+  --surface-glass: rgba(250, 248, 244, 0.84);
+  --ink: #241f18;
+  --ink-soft: #4a4239;
+  --muted: #635a4e;
+  --faint: #675e51;
+  --line: rgba(36, 31, 24, 0.12);
+  --line-strong: rgba(36, 31, 24, 0.22);
+  --accent: #75573a;
+  --accent-bright: #dcc39c;
+  --accent-strong: #5f4529;
+  --accent-soft: rgba(117, 87, 58, 0.16);
+  --on-accent: #fbf9f5;
+  --success: #4a6b3a;
+  --error: #a93226;
+  --shadow-soft: 0 24px 70px rgba(63, 52, 38, 0.1);
+  --shadow-float: 0 12px 40px rgba(63, 52, 38, 0.08);
   --font-body: 'Manrope', sans-serif;
   --font-display: 'Syne', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -70,25 +70,25 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #0d1220;
-  --surface: #131b2c;
-  --surface-2: #1a2438;
-  --surface-3: #233049;
-  --surface-glass: rgba(19, 27, 44, 0.88);
-  --ink: #eef2fa;
-  --ink-soft: #c1cbdc;
-  --muted: #a1aec4;
-  --faint: #8f9db5;
-  --line: rgba(238, 242, 250, 0.12);
-  --line-strong: rgba(238, 242, 250, 0.22);
-  --accent: #8fafff;
-  --accent-strong: #a7c0ff;
-  --accent-soft: rgba(143, 175, 255, 0.14);
-  --on-accent: #0b1733;
-  --success: #8bd598;
-  --error: #ff938b;
-  --shadow-soft: 0 24px 70px rgba(5, 9, 19, 0.22);
-  --shadow-float: 0 12px 40px rgba(5, 9, 19, 0.18);
+  --canvas: #171310;
+  --surface: #1e1a16;
+  --surface-2: #272119;
+  --surface-3: #2e2820;
+  --surface-glass: rgba(30, 26, 22, 0.88);
+  --ink: #f1ece4;
+  --ink-soft: #cfc8bc;
+  --muted: #a89e91;
+  --faint: #a2988b;
+  --line: rgba(241, 236, 228, 0.12);
+  --line-strong: rgba(241, 236, 228, 0.22);
+  --accent: #c9a97e;
+  --accent-strong: #dcc39c;
+  --accent-soft: rgba(201, 169, 126, 0.14);
+  --on-accent: #241d14;
+  --success: #98c98f;
+  --error: #ff9f95;
+  --shadow-soft: 0 24px 70px rgba(8, 6, 4, 0.34);
+  --shadow-float: 0 12px 40px rgba(8, 6, 4, 0.28);
 }
 
 /* ===== RESET & BASE ===== */
@@ -227,7 +227,7 @@ ul { list-style: none; }
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--surface-glass);
-  box-shadow: 0 8px 30px rgba(42, 52, 34, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 30px rgba(63, 52, 38, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(20px) saturate(1.2);
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
   pointer-events: auto;
@@ -562,7 +562,7 @@ ul { list-style: none; }
   aspect-ratio: 1 / 1.02;
   overflow: hidden;
   border-radius: 20px;
-  background: #e4e9f1;
+  background: #e5e0d6;
 }
 .avatar-img {
   width: 100%;
@@ -709,10 +709,10 @@ ul { list-style: none; }
   height: 100%;
   padding: 26px;
   overflow: hidden;
-  background: #15213a;
-  color: #eef2fa;
+  background: #2a241c;
+  color: #f1ece4;
 }
-.fallback-index, .fallback-caption { font-family: var(--font-mono); font-size: 0.65rem; color: #a9b7cf; }
+.fallback-index, .fallback-caption { font-family: var(--font-mono); font-size: 0.65rem; color: #c9c1b4; }
 .fallback-monogram {
   align-self: center;
   color: var(--accent-bright);
@@ -1004,7 +1004,7 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
   align-items: center;
   justify-content: center;
   padding: 28px;
-  background: rgba(10, 13, 9, 0.78);
+  background: rgba(16, 13, 10, 0.82);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   opacity: 0;
@@ -1015,9 +1015,9 @@ a.contact-item-value:hover { border-color: var(--accent-strong); }
 .lightbox-figure { display: flex; flex-direction: column; align-items: center; gap: 15px; max-width: 100%; transform: scale(0.96) translateY(12px); transition: transform 0.6s var(--ease-out); }
 .lightbox.active .lightbox-figure { transform: scale(1) translateY(0); }
 .lightbox img { max-width: min(1100px, 90vw); max-height: 82dvh; border-radius: 20px; object-fit: contain; }
-.lightbox-caption { max-width: 70ch; color: #d7e0ef; font-size: 0.76rem; text-align: center; }
-.lightbox-close { position: absolute; top: 22px; right: 24px; width: 46px; height: 46px; border: 1px solid rgba(238, 242, 250, 0.2); border-radius: 50%; background: rgba(238, 242, 250, 0.08); color: #eef2fa; font-size: 1.6rem; cursor: pointer; transition: transform 0.45s var(--ease-out), background-color 0.45s var(--ease-out); }
-.lightbox-close:hover { background: rgba(238, 242, 250, 0.16); transform: rotate(5deg); }
+.lightbox-caption { max-width: 70ch; color: #e6dfd4; font-size: 0.76rem; text-align: center; }
+.lightbox-close { position: absolute; top: 22px; right: 24px; width: 46px; height: 46px; border: 1px solid rgba(241, 236, 228, 0.2); border-radius: 50%; background: rgba(241, 236, 228, 0.08); color: #f1ece4; font-size: 1.6rem; cursor: pointer; transition: transform 0.45s var(--ease-out), background-color 0.45s var(--ease-out); }
+.lightbox-close:hover { background: rgba(241, 236, 228, 0.16); transform: rotate(5deg); }
 .confirm-dialog-content { width: min(100%, 480px); padding: 42px; border: 1px solid var(--line); border-radius: 30px; background: var(--surface); box-shadow: var(--shadow-soft); text-align: center; transform: translateY(20px) scale(0.97); transition: transform 0.6s var(--ease-out); }
 .confirm-dialog.active .confirm-dialog-content { transform: translateY(0) scale(1); }
 .confirm-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.5rem; }

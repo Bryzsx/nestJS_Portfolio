@@ -10,7 +10,7 @@ Help recruiters and prospective clients understand Bryce's value, inspect credib
 
 - **Archetype:** Soft structuralism + editorial split, with an asymmetric project grid.
 - **Character:** Precise, calm, capable, and personal. Real portraits and project captures carry the visual story.
-- **Accent:** One cobalt accent, used for action, focus, status, and small moments of emphasis.
+- **Accent:** One warm bronze accent, used for action, focus, status, and small moments of emphasis.
 - **Themes:** Equivalent light and dark systems driven by semantic CSS tokens; never mix section-level themes.
 
 ## Typography
@@ -22,9 +22,9 @@ Help recruiters and prospective clients understand Bryce's value, inspect credib
 
 ## Core tokens
 
-- Light canvas: `#f2f5f9`; light surface: `#fafbfe`; light ink: `#121927`.
-- Dark canvas: `#0d1220`; dark surface: `#131b2c`; dark ink: `#eef2fa`.
-- Light accent: `#3563d9`; dark accent: `#8fafff`; on-accent values are selected per theme for WCAG AA contrast.
+- Light canvas: `#f3f0ea`; light surface: `#faf8f4`; light ink: `#241f18`.
+- Dark canvas: `#171310`; dark surface: `#1e1a16`; dark ink: `#f1ece4`.
+- Light accent: `#75573a`; dark accent: `#c9a97e`; on-accent values are selected per theme for WCAG AA contrast.
 - Content width: 1240px with fluid gutters.
 - Section spacing: 128–160px desktop, 88–104px mobile.
 - Radius rule: 28–36px for media shells, 18–24px for content panels, pills for compact controls.
