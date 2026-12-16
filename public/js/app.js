@@ -359,7 +359,7 @@ async function loadExperience() {
     const images = (Array.isArray(experience.images) ? experience.images : []).map((src) => safeUrl(src)).filter(Boolean);
     const imageMarkup = images.length ? `<div class="timeline-images">${images.map((src, index) => `
       <button class="timeline-image-button" type="button" aria-label="Enlarge ${role} at ${company} photo ${index + 1}">
-        <img src="${src}" alt="${role} at ${company}, photo ${index + 1}" class="timeline-img" loading="lazy">
+        <img src="${src}" alt="${role} at ${company}, photo ${index + 1}" class="timeline-img" loading="lazy" decoding="async">
       </button>
     `).join('')}</div>` : '';
     const achievement = experience.achievement
@@ -386,7 +386,7 @@ async function loadCertifications() {
     const title = escapeHTML(certification.title);
     const imageUrl = safeUrl(certification.imageUrl || (certification.title.includes('Wonder Table') ? '/images/aijmr-wonder-table-cert.png' : ''));
     const image = imageUrl
-      ? `<img src="${imageUrl}" alt="${title}" class="cert-img" loading="lazy">`
+      ? `<img src="${imageUrl}" alt="${title}" class="cert-img" loading="lazy" decoding="async">`
       : '<div class="cert-img-placeholder" aria-hidden="true">Certificate</div>';
     const credentialUrl = safeUrl(certification.credentialUrl, false);
     const metadata = [
@@ -473,9 +473,9 @@ function renderProjects(projects) {
     const images = sourceImages.map((src) => safeUrl(src)).filter(Boolean);
     const isPortrait = /wonder|pawfect/i.test(images[0] || '');
     const visual = images.length
-      ? `<div class="project-visual${isPortrait ? ' is-portrait' : ''}"><button class="project-main-image" type="button" aria-label="Enlarge ${title} preview"><img src="${images[0]}" alt="${title} interface preview" class="project-img" loading="${index < 2 ? 'eager' : 'lazy'}"></button></div>`
+      ? `<div class="project-visual${isPortrait ? ' is-portrait' : ''}"><button class="project-main-image" type="button" aria-label="Enlarge ${title} preview"><img src="${images[0]}" alt="${title} interface preview" class="project-img" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async"></button></div>`
       : `<div class="project-visual"><div class="project-fallback" aria-hidden="true"><span class="fallback-index">CASE STUDY / ${String(index + 1).padStart(2, '0')}</span><span class="fallback-monogram">${escapeHTML(projectMonogram(project.title))}</span><span class="fallback-caption">DESIGN + ENGINEERING</span></div></div>`;
-    const thumbnails = images.length > 1 ? `<div class="project-images">${images.slice(1, 5).map((src, imageIndex) => `<button class="project-thumb" type="button" aria-label="Enlarge ${title} image ${imageIndex + 2}"><img src="${src}" alt="${title} preview ${imageIndex + 2}" class="project-img" loading="lazy"></button>`).join('')}</div>` : '';
+    const thumbnails = images.length > 1 ? `<div class="project-images">${images.slice(1, 5).map((src, imageIndex) => `<button class="project-thumb" type="button" aria-label="Enlarge ${title} image ${imageIndex + 2}"><img src="${src}" alt="${title} preview ${imageIndex + 2}" class="project-img" loading="lazy" decoding="async"></button>`).join('')}</div>` : '';
     const liveUrl = safeUrl(project.liveUrl, false);
     const repoUrl = safeUrl(project.repoUrl, false);
     const liveLabel = /doi\.org/.test(project.liveUrl || '')
@@ -798,12 +798,22 @@ function initPortraitTilt() {
   reduceMotionQuery.addEventListener('change', reset);
 }
 
+// ===== AMBIENT MOTION (pause offscreen) =====
+function initAmbientMotion() {
+  if (reduceMotionQuery.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle('is-inview', entry.isIntersecting));
+  }, { rootMargin: '80px 0px' });
+  document.querySelectorAll('.capability-marquee, .hero-section').forEach((element) => observer.observe(element));
+}
+
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('current-year').textContent = new Date().getFullYear();
   initTheme();
   initNavigation();
   initPortraitTilt();
+  initAmbientMotion();
   initContactForm();
   initLightbox();
   initGlobalKeyboard();
